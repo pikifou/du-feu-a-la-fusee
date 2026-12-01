@@ -170,16 +170,8 @@ def construire(sortie: Path) -> None:
 
 
 def icone(taille: int) -> Image.Image:
-    fond = Image.new("RGBA", (taille, taille), (233, 220, 196, 255))
-    hutte = Image.open(SPRITES / "01-pierre" / "hutte-peaux.png").convert("RGBA")
-    feu = Image.open(SPRITES / "01-pierre" / "feu.png").convert("RGBA")
-    l = int(taille * 0.78)
-    hutte = hutte.resize((l, round(hutte.height * l / hutte.width)), Image.LANCZOS)
-    fond.alpha_composite(hutte, ((taille - l) // 2, int(taille * 0.12)))
-    lf = int(taille * 0.42)
-    feu = feu.resize((lf, round(feu.height * lf / feu.width)), Image.LANCZOS)
-    fond.alpha_composite(feu, (int(taille * 0.52), taille - feu.height - int(taille * 0.06)))
-    return fond.convert("RGB")
+    """L'icône du jeu : assets/icone.png, peinte au tour 80 de la direction artistique (le feu de camp et la fusée)."""
+    return Image.open(RACINE / "assets" / "icone.png").convert("RGB").resize((taille, taille), Image.LANCZOS)
 
 
 def pwa(dossier: Path) -> None:
